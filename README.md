@@ -31,13 +31,13 @@ nix-shell --run "cargo build --release"
 # Initialize in a git repository
 git-agent init
 
-# Start a development session
-git-agent begin "Fix bug #123"
+# Start a development session with a clear goal
+git-agent begin "Fix N+1 query in PostsController#index"
 
-# Create checkpoints as you work
-git-agent checkpoint -m "Initial fix attempt"
-git-agent checkpoint -m "Added tests"
-git-agent checkpoint -m "Fixed edge case"
+# Create checkpoints that capture what you tried and why
+git-agent checkpoint -m "Tried eager loading - breaks pagination"
+git-agent checkpoint -m "Switched to batch loading (includes), pagination works"
+git-agent checkpoint -m "Added index on posts.user_id for the batch query"
 
 # Check current status
 git-agent status
@@ -99,6 +99,32 @@ automatically added to `.git/info/exclude` to avoid polluting the repository.
             ├── 0001.patch # Unified diff
             └── ...
 ```
+
+## Writing Good Checkpoint Messages
+
+Checkpoints should capture **what you tried and why**, not just what changed.
+This makes the history useful for review and debugging.
+
+**Bad messages** (what changed):
+```
+git-agent checkpoint -m "Updated query"
+git-agent checkpoint -m "Fixed bug"
+git-agent checkpoint -m "Added tests"
+git-agent checkpoint -m "Refactored code"
+```
+
+**Good messages** (what you tried and why):
+```
+git-agent checkpoint -m "Tried raw SQL - faster but bypasses model validations"
+git-agent checkpoint -m "Used find_each instead of all.each - memory stays flat"
+git-agent checkpoint -m "Extracted service object - controller was 400 lines"
+git-agent checkpoint -m "Reverted memoization - cache invalidation was broken"
+git-agent checkpoint -m "Added retry with backoff - external API flaky under load"
+git-agent checkpoint -m "Switched from redis to postgres advisory locks - one less dependency"
+```
+
+The goal: someone reading `git-agent log` should understand your reasoning
+without looking at the diff.
 
 ## Design Philosophy
 
