@@ -7,7 +7,7 @@ use anyhow::Result;
 use clap::{Parser, Subcommand};
 
 use git_agent::commands::{
-    print_output, run_begin, run_checkpoint, run_init, run_log, run_status, OutputFormat,
+    print_output, run_begin, run_checkpoint, run_init, run_log, run_status, run_undo, OutputFormat,
 };
 
 #[derive(Parser)]
@@ -207,9 +207,10 @@ fn run_command(command: Command, cwd: &PathBuf, format: OutputFormat) -> Result<
             Ok(ExitCode::SUCCESS)
         }
 
-        Command::Undo { count: _ } => {
-            eprintln!("Not yet implemented: undo");
-            Ok(ExitCode::from(1))
+        Command::Undo { count } => {
+            let output = run_undo(&cwd, count)?;
+            print_output(&output, format)?;
+            Ok(ExitCode::SUCCESS)
         }
 
         Command::Compile {
