@@ -5,12 +5,14 @@ mod checkpoint;
 mod init;
 mod log;
 mod status;
+mod undo;
 
 pub use begin::*;
 pub use checkpoint::*;
 pub use init::*;
 pub use log::*;
 pub use status::*;
+pub use undo::*;
 
 use anyhow::Result;
 use serde::Serialize;

@@ -109,7 +109,6 @@ pub fn run_begin(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::fs;
     use tempfile::TempDir;
 
     fn setup_repo_with_commit() -> TempDir {

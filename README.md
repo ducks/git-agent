@@ -45,6 +45,10 @@ git-agent status
 # View checkpoint history
 git-agent log
 
+# Undo to previous checkpoint (restores files)
+git-agent undo        # Undo last checkpoint
+git-agent undo 2      # Undo last 2 checkpoints
+
 # Compile checkpoints into commits (not yet implemented)
 git-agent compile
 git-agent squash
@@ -59,7 +63,7 @@ git-agent squash
 | `checkpoint` | Create a checkpoint of current state |
 | `status` | Show current session status |
 | `log` | Show checkpoint history |
-| `undo` | Undo to previous checkpoint (not yet implemented) |
+| `undo` | Restore working directory to a previous checkpoint |
 | `compile` | Generate commit plan from checkpoints (not yet implemented) |
 | `squash` | Execute commit plan (not yet implemented) |
 | `pr` | Generate PR description (not yet implemented) |

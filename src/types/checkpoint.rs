@@ -171,7 +171,7 @@ mod tests {
 
     #[test]
     fn test_checkpoint_chain() {
-        let cp1 = Checkpoint::new(1, "abc".into(), "head1".into(), None);
+        let _cp1 = Checkpoint::new(1, "abc".into(), "head1".into(), None);
         let cp2 = Checkpoint::new(2, "def".into(), "head1".into(), Some(1));
 
         assert_eq!(cp2.parent_seq, Some(1));
